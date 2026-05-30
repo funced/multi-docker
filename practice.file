@@ -1,0 +1,11 @@
+// stage 1 : The raw material stage
+FROM alpine:latest AS file_kitchen
+WORKDIR /raw
+
+// we create simple index.html file right here.
+RUN echo "<h1>Hello from multi-stage</h1>" > index.html
+
+// stage 2 The final webserver
+FROM nginx:alpine AS storefront
+// we reach back into "final kitchen" and grab only index.html file 
+COPY --from=file_kitchen /raw/index.html /usr/share/nginx/html/index.html
